@@ -1,0 +1,71 @@
+.bds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Subtle: tinted background, colored text (all pairs pass 4.5:1). */
+.bds-badge--neutral.bds-badge--subtle {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text);
+}
+
+.bds-badge--accent.bds-badge--subtle {
+  background: var(--color-accent-subtle);
+  color: var(--color-text-accent);
+}
+
+.bds-badge--success.bds-badge--subtle {
+  background: var(--color-success-subtle);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.bds-badge--warning.bds-badge--subtle {
+  background: var(--color-warning-subtle);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+
+.bds-badge--error.bds-badge--subtle {
+  background: var(--color-error-subtle);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+/* Solid: strong background with its paired text color. */
+.bds-badge--neutral.bds-badge--solid {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.bds-badge--accent.bds-badge--solid {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.bds-badge--success.bds-badge--solid {
+  background: var(--color-success-solid);
+  color: var(--color-success-on-solid);
+}
+
+.bds-badge--warning.bds-badge--solid {
+  background: var(--color-warning-solid);
+  color: var(--color-warning-on-solid);
+}
+
+.bds-badge--error.bds-badge--solid {
+  background: var(--color-error-solid);
+  color: var(--color-error-on-solid);
+}

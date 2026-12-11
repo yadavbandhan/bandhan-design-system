@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+A button starts an action: saving, sending, deleting, opening a dialog.
+
+<Canvas of={ButtonStories.Primary} />
+
+<Controls />
+
+```tsx
+import { Button } from '@yadavbandhan/design-system';
+
+<Button onClick={save}>Save changes</Button>
+<Button variant="secondary">Cancel</Button>
+```
+
+## When to use
+
+- To do something on the current page: submit a form, save, delete, open a dialog.
+- **Primary** for the one main action in a view. Use only one primary button per area, so the next step is obvious.
+- **Secondary** for other actions next to it, such as Cancel.
+- **Ghost** for low-emphasis actions in busy places, such as toolbars and table rows.
+- **Danger** for actions that destroy data. Ask for confirmation in a Dialog first.
+
+## When not to use
+
+- **To go to another page.** Use a link (`<a href>`) instead. Links and buttons behave differently for keyboard and screen reader users: links open in new tabs, appear in the links list, and are expected to navigate.
+- **For many equal actions in a row.** Several primary buttons compete for attention; make one primary and the rest secondary.
+- **With vague labels.** Write what happens ("Delete project", not "OK" or "Yes").
+
+## Accessibility
+
+- Renders a real `<button>`, so Tab, Enter and Space work without extra code.
+- Defaults to `type="button"`, so a button inside a form never submits it by accident. Pass `type="submit"` for the submit button.
+- **Loading** sets `aria-busy` and `aria-disabled` and ignores clicks, but stays focusable, so keyboard users don't lose their place while it saves.
+- Icons are decorative. An **icon-only** button needs an `aria-label` that says what it does.
+- The focus ring uses `--color-focus-ring` and meets 3:1 on every surface.
+
+## Examples
+
+<Stories includePrimary={false} />

@@ -15,7 +15,9 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "skill",
+    "eslint-plugin"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -26,7 +28,11 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./eslint-plugin": {
+      "types": "./eslint-plugin/index.d.ts",
+      "default": "./eslint-plugin/index.js"
+    }
   },
   "sideEffects": [
     "**/*.css"
@@ -77,7 +83,13 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22"

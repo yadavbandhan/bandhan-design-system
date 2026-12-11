@@ -8,8 +8,8 @@ import {
   Input,
   Table,
   useToast,
-} from '../index';
-import type { BadgeTone, TableColumn, TableSort } from '../index';
+} from '@yadavbandhan/design-system';
+import type { BadgeTone, TableColumn, TableSort } from '@yadavbandhan/design-system';
 import { demoInvoices, formatAmount } from './invoices';
 import type { DemoInvoice, InvoiceStatus } from './invoices';
 

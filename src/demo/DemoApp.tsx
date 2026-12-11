@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, ToastProvider, version } from '../index';
+import { Button, ToastProvider, version } from '@yadavbandhan/design-system';
 import { WithScreen } from './WithScreen';
 
 const REPO_URL = 'https://github.com/yadavbandhan/bandhan-design-system';

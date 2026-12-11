@@ -5,6 +5,7 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { packageAlias } from './vite.config';
 
 const root = resolve(import.meta.dirname, 'demo');
 
@@ -12,6 +13,7 @@ export default defineConfig({
   root,
   base: './',
   plugins: [react()],
+  resolve: { alias: packageAlias },
   build: {
     outDir: resolve(import.meta.dirname, 'storybook-static/demo'),
     emptyOutDir: true,

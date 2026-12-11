@@ -20,7 +20,12 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+
+    /* The comparison page imports the package by name; see packageAlias in vite.config.ts. */
+    "paths": {
+      "@yadavbandhan/design-system": ["./src/index.ts"]
+    }
   },
   "include": ["src"]
 }

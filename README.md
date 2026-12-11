@@ -1,5 +1,9 @@
 # Bandhan Design System
 
+[![Version](https://img.shields.io/github/package-json/v/yadavbandhan/bandhan-design-system?label=version)](CHANGELOG.md)
+[![Latest release](https://img.shields.io/github/v/release/yadavbandhan/bandhan-design-system?label=release)](https://github.com/yadavbandhan/bandhan-design-system/releases)
+[![License: MIT](https://img.shields.io/github/license/yadavbandhan/bandhan-design-system)](LICENSE)
+
 A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.
 
 It is a portfolio project that shows the full lifecycle of a design system: design tokens, accessible components, tests, documentation in Storybook, versioning with a changelog, and guidance for using it correctly (including for AI assistants).

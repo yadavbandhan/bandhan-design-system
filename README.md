@@ -1,5 +1,6 @@
 # Bandhan Design System
 
+[![npm](https://img.shields.io/npm/v/@yadavbandhan/design-system)](https://www.npmjs.com/package/@yadavbandhan/design-system)
 [![Version](https://img.shields.io/github/package-json/v/yadavbandhan/bandhan-design-system?label=version)](CHANGELOG.md)
 [![Latest release](https://img.shields.io/github/v/release/yadavbandhan/bandhan-design-system?label=release)](https://github.com/yadavbandhan/bandhan-design-system/releases)
 [![License: MIT](https://img.shields.io/github/license/yadavbandhan/bandhan-design-system)](LICENSE)
@@ -8,7 +9,7 @@ A small, accessible design system built from scratch with React, TypeScript and 
 
 It is a portfolio project that shows the full lifecycle of a design system: design tokens, accessible components, tests, documentation in Storybook, versioning with a changelog, and guidance for using it correctly (including for AI assistants).
 
-> **Status:** in progress. Setup is done; tokens and components are next.
+> **Status:** in progress. Tokens are released (v0.1.0); components are next.
 
 ## What's inside
 
@@ -29,7 +30,33 @@ It is a portfolio project that shows the full lifecycle of a design system: desi
 - [Changesets](https://github.com/changesets/changesets) for versioning and the changelog
 - GitHub Actions and GitHub Pages for hosting Storybook
 
-## Getting started
+## Install
+
+```bash
+npm install @yadavbandhan/design-system
+```
+
+Load the styles once, at the root of your app:
+
+```js
+import '@yadavbandhan/design-system/styles.css';
+```
+
+Then use the tokens in your own CSS:
+
+```css
+.card {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+```
+
+For dark mode, add `data-theme="dark"` to `<html>`, or to any element to make just that part dark. Every token is explained in [TOKENS.md](TOKENS.md).
+
+## Working on this repo
 
 You need [Node.js](https://nodejs.org/) 22 or newer.
 
@@ -50,7 +77,7 @@ npm install
 | `npm run test:watch` | Runs tests and re-runs them when files change |
 | `npm run lint` | Checks code with ESLint |
 | `npm run typecheck` | Checks types with TypeScript |
-| `npm run build` | Type-checks and builds the playground |
+| `npm run build` | Type-checks and builds the npm package into `dist/` |
 | `npm run changeset` | Records a change for the next release |
 
 ## Project structure
@@ -75,7 +102,7 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **Minor** (`0.2.0`): new tokens or components that don't break existing use
 - **Major** (`1.0.0`): changes that break existing use, such as renaming a token
 
-Every change is recorded with Changesets, collected into [CHANGELOG.md](CHANGELOG.md), tagged in git and published as a [GitHub Release](https://github.com/yadavbandhan/bandhan-design-system/releases). See [.changeset/README.md](.changeset/README.md) for the release steps.
+Every change is recorded with Changesets, collected into [CHANGELOG.md](CHANGELOG.md), tagged in git and published as a [GitHub Release](https://github.com/yadavbandhan/bandhan-design-system/releases). Publishing the GitHub Release also publishes the package to [npm](https://www.npmjs.com/package/@yadavbandhan/design-system) through a GitHub Action. See [.changeset/README.md](.changeset/README.md) for the release steps.
 
 ## Notes on tooling versions
 

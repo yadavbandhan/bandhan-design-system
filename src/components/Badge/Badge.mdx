@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label for a status or a count, such as "Paid" or "3".
+
+<Canvas of={BadgeStories.Default} />
+
+<Controls />
+
+```tsx
+import { Badge } from '@yadavbandhan/design-system';
+
+<Badge tone="success">Paid</Badge>
+<Badge tone="error" variant="solid">Overdue</Badge>
+```
+
+## When to use
+
+- To show the status of an item: Paid, Pending, Overdue, Draft.
+- To show a small count next to a label, such as unread messages.
+- **Subtle** for most badges. **Solid** for the one status that must stand out, such as an error in a list of successes.
+
+## When not to use
+
+- **As a button or link.** Badges are not interactive. Use a Button for actions.
+- **For long text.** Keep it to one or two words; use a message or paragraph for anything longer.
+- **To decorate.** A badge on everything means nothing stands out.
+
+## Choosing a tone
+
+| Tone | Use for |
+|---|---|
+| neutral | Draft, archived, inactive: states that need no attention |
+| accent | New, beta, highlighted |
+| success | Paid, active, complete |
+| warning | Pending, expiring, needs review |
+| error | Failed, overdue, blocked |
+
+## Accessibility
+
+- **Color is never the only signal.** The text must say the status ("Overdue"), so people who can't tell red from green still understand it.
+- Every tone uses a text/background pair that meets 4.5:1 in both themes (see Foundations/Colors).
+- A badge with only a number needs context for screen readers. Add hidden text inside it: `<Badge>3<span className="bds-visually-hidden"> unread messages</span></Badge>`. (An `aria-label` on a plain `<span>` is not allowed by ARIA and many screen readers ignore it.)
+
+## Examples
+
+<Stories includePrimary={false} />

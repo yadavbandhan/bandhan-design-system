@@ -5,18 +5,40 @@ import { version } from '../../package.json';
 
 # Bandhan Design System
 
-**Version {version}** · [Changelog](https://github.com/yadavbandhan/bandhan-design-system/blob/main/CHANGELOG.md) · [Releases](https://github.com/yadavbandhan/bandhan-design-system/releases)
+**Version {version}** · [npm](https://www.npmjs.com/package/@yadavbandhan/design-system) · [GitHub](https://github.com/yadavbandhan/bandhan-design-system) · [Changelog](https://github.com/yadavbandhan/bandhan-design-system/blob/main/CHANGELOG.md)
 
 A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.
 
+## Install
+
+```bash
+npm install @yadavbandhan/design-system
+```
+
+```tsx
+import '@yadavbandhan/design-system/styles.css';
+import { Button } from '@yadavbandhan/design-system';
+
+<Button onClick={save}>Save changes</Button>;
+```
+
+For dark mode, add `data-theme="dark"` to `<html>`. Use the **Theme** switch in the toolbar to see any story in dark mode (open the story on its own canvas: docs pages stay light).
+
 ## What's inside
 
-- **Foundations**: color, type, spacing, radius and shadow tokens, with a dark theme.
-- **Components**: Button, Input, Badge, Card, Table, Dialog and Toast.
-- **Patterns**: a dense, sortable, filterable data table.
+- **Foundations**: [Colors](?path=/docs/foundations-colors--docs), [Typography](?path=/docs/foundations-typography--docs) and [Spacing and shape](?path=/docs/foundations-spacing-and-shape--docs). Every value is read from the token files, and every color pair shows its tested contrast ratio.
+- **Components**: [Button](?path=/docs/components-button--docs), [Input](?path=/docs/components-input--docs), [Badge](?path=/docs/components-badge--docs), [Card](?path=/docs/components-card--docs), [Table](?path=/docs/components-table--docs), [Dialog](?path=/docs/components-dialog--docs) and [Toast](?path=/docs/components-toast--docs). Each page says when to use it, when not to, and how it works with a keyboard and screen reader.
 
 ## Principles
 
-1. **Tokens first.** Components use design tokens, never hard-coded values.
-2. **Accessible by default.** Every component works with the keyboard, shows a visible focus state and uses correct ARIA.
-3. **Small surface.** Few props, clear variants, predictable behavior.
+1. **Tokens first.** Components use design tokens, never hard-coded values, so a theme changes everything at once.
+2. **Accessible by default.** Every component works with the keyboard, shows a visible focus ring, uses correct ARIA and meets WCAG 2.2 AA contrast in both themes.
+3. **Native where possible.** A real `<button>`, a real `<dialog>`, a real `<table>`: the browser already knows how to make them accessible.
+4. **Small surface.** Few props, clear variants, predictable behavior.
+
+## How it's checked
+
+- **Unit tests** cover every component's mouse, keyboard and screen reader behavior.
+- **Contrast tests** check every text and UI color pair in both themes.
+- **Accessibility tests** run axe, the engine behind the Accessibility panel below each story, on every story.
+- Lint (with accessibility rules), type checks, the package build and this Storybook build run on every push and pull request, and this site is only published when they all pass.

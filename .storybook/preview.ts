@@ -14,6 +14,16 @@ const preview: Preview = {
       // Fail the a11y panel check on violations instead of only listing them.
       test: 'error',
     },
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          'Foundations',
+          ['Colors', 'Typography', 'Spacing and shape'],
+          'Components',
+        ],
+      },
+    },
   },
   // A light/dark switch in the toolbar. It sets data-theme on <html>,
   // exactly as an app using the design system would.

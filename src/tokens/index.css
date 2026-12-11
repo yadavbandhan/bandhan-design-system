@@ -1,0 +1,4 @@
+/* Import this one file to get every token. Order matters: dark overrides light. */
+@import './primitives.css';
+@import './theme-light.css';
+@import './theme-dark.css';

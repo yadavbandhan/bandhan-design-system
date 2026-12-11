@@ -1,0 +1,72 @@
+/*
+ * Semantic tokens: dark theme
+ * ---------------------------
+ * Overrides the SAME variables as theme-light.css. Nothing else changes:
+ * components never know which theme is active.
+ *
+ * Turn it on with <html data-theme="dark">, or on any element to make
+ * just that section dark.
+ */
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Text */
+  --color-text: var(--neutral-50);
+  --color-text-muted: var(--neutral-400);
+  --color-text-placeholder: var(--neutral-400);
+  --color-text-disabled: var(--neutral-600);
+  --color-text-inverse: var(--neutral-950);
+  --color-text-accent: var(--accent-300);
+  --color-text-on-accent: var(--neutral-1000);
+
+  /* Surfaces: higher elevation = lighter, since shadows are hard to see on dark. */
+  --color-surface: var(--neutral-950);
+  --color-surface-raised: var(--neutral-900);
+  --color-surface-sunken: var(--neutral-1000);
+  --color-surface-overlay: var(--neutral-900);
+  --color-surface-hover: var(--neutral-800);
+  --color-surface-active: var(--neutral-700);
+  --color-surface-disabled: var(--neutral-800);
+  --color-backdrop: oklch(0.13 0.008 260 / 0.7);
+
+  /* Borders */
+  --color-border-subtle: var(--neutral-800);
+  --color-border: var(--neutral-700);
+  --color-border-strong: var(--neutral-500);
+  --color-focus-ring: var(--accent-400);
+
+  /* Accent: a lighter step with dark text, so it stays readable on dark. */
+  --color-accent: var(--accent-400);
+  --color-accent-hover: var(--accent-300);
+  --color-accent-active: var(--accent-200);
+  --color-accent-subtle: var(--accent-950);
+  --color-accent-subtle-hover: var(--accent-900);
+
+  /* Success */
+  --color-success-text: oklch(0.84 0.11 150); /* #95dfa4 */
+  --color-success-subtle: oklch(0.27 0.05 150); /* #122d19 */
+  --color-success-border: oklch(0.42 0.08 150); /* #295935 */
+  --color-success-solid: oklch(0.68 0.13 150); /* #56ae6c */
+  --color-success-on-solid: var(--neutral-1000);
+
+  /* Warning */
+  --color-warning-text: oklch(0.84 0.11 75); /* #f5c076 */
+  --color-warning-subtle: oklch(0.27 0.05 75); /* #352206 */
+  --color-warning-border: oklch(0.42 0.08 75); /* #664610 */
+  --color-warning-solid: oklch(0.8 0.15 75); /* #f5ae39 */
+  --color-warning-on-solid: var(--neutral-1000);
+
+  /* Error */
+  --color-error-text: oklch(0.84 0.085 25); /* #fdb5af */
+  --color-error-subtle: oklch(0.27 0.05 25); /* #3b1c1a */
+  --color-error-border: oklch(0.42 0.08 25); /* #733a36 */
+  --color-error-solid: oklch(0.68 0.19 25); /* #f75d59 */
+  --color-error-on-solid: var(--neutral-1000);
+
+  /* Shadows: much stronger, because dark surfaces hide them. */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 3px oklch(0 0 0 / 0.4);
+  --shadow-2: 0 2px 4px -1px oklch(0 0 0 / 0.35), 0 4px 8px -2px oklch(0 0 0 / 0.5);
+  --shadow-3: 0 4px 8px -2px oklch(0 0 0 / 0.4), 0 16px 32px -4px oklch(0 0 0 / 0.6);
+}

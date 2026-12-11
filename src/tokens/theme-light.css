@@ -1,0 +1,78 @@
+/*
+ * Semantic tokens: light theme (default)
+ * --------------------------------------
+ * Name = purpose, not appearance. Components use only these for color and
+ * shadow, so the dark theme can swap every value in one place.
+ *
+ * `[data-theme='light']` lets a section stay light inside a dark page.
+ * Every text/background pair listed in TOKENS.md is checked for WCAG
+ * contrast by src/tokens/tokens.test.ts.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Text */
+  --color-text: var(--neutral-950);
+  --color-text-muted: var(--neutral-600);
+  --color-text-placeholder: var(--neutral-500);
+  --color-text-disabled: var(--neutral-400);
+  --color-text-inverse: var(--neutral-0);
+  --color-text-accent: var(--accent-600);
+  --color-text-on-accent: var(--neutral-0);
+
+  /* Surfaces */
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-sunken: var(--neutral-50);
+  --color-surface-overlay: var(--neutral-0);
+  --color-surface-hover: var(--neutral-100);
+  --color-surface-active: var(--neutral-200);
+  --color-surface-disabled: var(--neutral-100);
+  --color-backdrop: oklch(0.13 0.008 260 / 0.5);
+
+  /* Borders */
+  --color-border-subtle: var(--neutral-200);
+  --color-border: var(--neutral-300);
+  --color-border-strong: var(--neutral-400);
+  --color-focus-ring: var(--accent-600);
+
+  /* Accent (primary actions, selection, links) */
+  --color-accent: var(--accent-600);
+  --color-accent-hover: var(--accent-700);
+  --color-accent-active: var(--accent-800);
+  --color-accent-subtle: var(--accent-50);
+  --color-accent-subtle-hover: var(--accent-100);
+
+  /* Success */
+  --color-success-text: oklch(0.44 0.12 150); /* #03642b */
+  --color-success-subtle: oklch(0.965 0.03 150); /* #e6fae9 */
+  --color-success-border: oklch(0.85 0.08 150); /* #a9ddb2 */
+  --color-success-solid: oklch(0.53 0.13 150); /* #218041 */
+  --color-success-on-solid: var(--neutral-0);
+
+  /* Warning: the solid is too light for white text or icons on white,
+     so it pairs with dark text, and warning icons use the text color. */
+  --color-warning-text: oklch(0.44 0.08 75); /* #6c4b17 */
+  --color-warning-subtle: oklch(0.965 0.022 75); /* #fcf2e4 */
+  --color-warning-border: oklch(0.85 0.08 75); /* #edc793 */
+  --color-warning-solid: oklch(0.8 0.15 75); /* #f5ae39 */
+  --color-warning-on-solid: var(--neutral-1000);
+
+  /* Error */
+  --color-error-text: oklch(0.44 0.17 25); /* #9b0f1b */
+  --color-error-subtle: oklch(0.965 0.016 25); /* #fef0ee */
+  --color-error-border: oklch(0.85 0.08 25); /* #febab4 */
+  --color-error-solid: oklch(0.53 0.19 25); /* #c2272d */
+  --color-error-on-solid: var(--neutral-0);
+
+  /* Shadows: level 0 (flat) to 3 (highest). Two layers each:
+     a tight one for the edge and a soft one for depth. */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px oklch(0.13 0.008 260 / 0.06), 0 1px 3px oklch(0.13 0.008 260 / 0.1);
+  --shadow-2:
+    0 2px 4px -1px oklch(0.13 0.008 260 / 0.06), 0 4px 8px -2px oklch(0.13 0.008 260 / 0.12);
+  --shadow-3:
+    0 4px 8px -2px oklch(0.13 0.008 260 / 0.08), 0 16px 32px -4px oklch(0.13 0.008 260 / 0.18);
+}

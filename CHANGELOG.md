@@ -1,5 +1,11 @@
 # @yadavbandhan/design-system
 
+## 1.0.0
+
+### Major Changes
+
+- First stable release. Nothing changes in how the design system is used: upgrading from 0.4.0 needs no code changes. From now on, the public API follows semantic versioning, and breaking changes only happen in a major version. The public API is everything exported from the package (components, props, `useToast` and types), the semantic token names, the `data-theme` values, the `styles.css` and `eslint-plugin` entry points, and the `skill/SKILL.md` path. The `bds-*` class names and primitive color scales are internal. See "Versioning" in the README for the full list, and "Browser support" for supported browsers.
+
 ## 0.4.0
 
 ### Minor Changes

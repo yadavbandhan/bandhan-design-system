@@ -12,7 +12,7 @@ A small, accessible design system built from scratch with React, TypeScript and 
 
 It is a portfolio project that shows the full lifecycle of a design system: design tokens, accessible components, tests, documentation in Storybook, versioning with a changelog, and guidance for using it correctly (including for AI assistants).
 
-> **Status:** in progress. Tokens, seven components, Storybook docs, the data table pattern, usage guidelines, the ESLint rule, the AI skill and the comparison page are done; final polish before v1.0.0 is next.
+> **Status:** stable. Version 1 is complete: tokens, seven components, Storybook docs, a data table pattern, usage guidelines, an ESLint rule, an AI assistant skill and a comparison page. Changes follow semantic versioning (see [Versioning](#versioning)).
 
 ## What's inside
 

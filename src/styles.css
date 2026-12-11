@@ -1,0 +1,10 @@
+/*
+ * Every style in the design system, in one file.
+ * The npm package ships it as `@yadavbandhan/design-system/styles.css`.
+ * Storybook and the playground import it too, so all three always match.
+ *
+ * Components never import their own CSS: TypeScript users would otherwise
+ * get CSS imports in the package's type files. Add each component here.
+ */
+@import './tokens/index.css';
+@import './components/base.css';

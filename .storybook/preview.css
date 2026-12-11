@@ -1,0 +1,10 @@
+/* Page styles for Storybook only. The package itself never styles <body>,
+   so apps keep control of their own page. */
+html,
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}

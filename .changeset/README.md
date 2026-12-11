@@ -25,4 +25,4 @@ npm run release:tag       # creates the git tag for the new version
 git push --follow-tags
 ```
 
-Then publish a GitHub Release from the tag, using the CHANGELOG entry as the notes. Publishing it starts the `Publish to npm` workflow (`.github/workflows/publish.yml`), which runs every check and publishes the new version to npm. It needs the `NPM_TOKEN` repository secret.
+Then publish a GitHub Release from the tag, using the CHANGELOG entry as the notes. Publishing it starts the `Publish to npm` workflow (`.github/workflows/publish.yml`), which runs every check and publishes the new version to npm. It uses npm Trusted Publishing, so no token or secret is needed.

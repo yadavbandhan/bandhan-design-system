@@ -1,5 +1,12 @@
 # @yadavbandhan/design-system
 
+## 0.4.0
+
+### Minor Changes
+
+- 069abc9: Ship an AI assistant skill in the package, at `skill/SKILL.md`. It explains how to use the components and tokens, and how to keep apps accessible. Point Claude Code or any assistant that reads `AGENTS.md` at it so generated UI follows the design system.
+- c674aa8: Add an ESLint plugin, `@yadavbandhan/design-system/eslint-plugin`, with the rule `no-hardcoded-colors`. It reports colors written by hand (`#3656e2`, `rgb()`, `hsl()`, `oklch()`) in React style props, style objects and `css`/`styled` templates, and asks for a token such as `var(--color-accent)`. Turn it on with `designSystem.configs.recommended` in `eslint.config.js`.
+
 ## 0.3.0
 
 ### Minor Changes

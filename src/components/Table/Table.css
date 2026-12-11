@@ -1,0 +1,131 @@
+.bds-table-wrapper {
+  max-width: 100%;
+  overflow: auto;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.bds-table-wrapper:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.bds-table {
+  --bds-table-cell-y: var(--space-3);
+  --bds-table-cell-x: var(--space-4);
+
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-text);
+}
+
+.bds-table--compact {
+  --bds-table-cell-y: var(--space-2);
+  --bds-table-cell-x: var(--space-3);
+}
+
+.bds-table__caption {
+  padding: var(--space-3) var(--bds-table-cell-x);
+  text-align: start;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bds-table__header,
+.bds-table__cell,
+.bds-table__empty {
+  padding: var(--bds-table-cell-y) var(--bds-table-cell-x);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+
+.bds-table__header {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* Row headers read as headers but look like normal cells, slightly bolder. */
+th.bds-table__cell {
+  font-weight: var(--font-weight-medium);
+}
+
+.bds-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.bds-table tbody tr:hover > .bds-table__cell {
+  background: var(--color-surface-hover);
+}
+
+.bds-table__cell--start {
+  text-align: start;
+}
+
+.bds-table__cell--center {
+  text-align: center;
+}
+
+.bds-table__cell--end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.bds-table--sticky-header .bds-table__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.bds-table__empty {
+  padding-block: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Sort button: fills the header so the whole header is the target. */
+.bds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bds-table__sort:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.bds-table__sort:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: 0;
+}
+
+.bds-table__header[aria-sort='ascending'],
+.bds-table__header[aria-sort='descending'] {
+  color: var(--color-text);
+}
+
+.bds-table__cell--end .bds-table__sort {
+  flex-direction: row-reverse;
+}
+
+.bds-table__sort-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}

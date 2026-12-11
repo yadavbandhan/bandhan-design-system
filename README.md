@@ -6,13 +6,13 @@
 [![License: MIT](https://img.shields.io/github/license/yadavbandhan/bandhan-design-system)](LICENSE)
 [![Checks](https://github.com/yadavbandhan/bandhan-design-system/actions/workflows/storybook.yml/badge.svg)](https://github.com/yadavbandhan/bandhan-design-system/actions/workflows/storybook.yml)
 
-**[Storybook: live docs and examples](https://yadavbandhan.github.io/bandhan-design-system/)**
+**[Storybook: live docs and examples](https://yadavbandhan.github.io/bandhan-design-system/)** · **[With and without: the same screen built both ways](https://yadavbandhan.github.io/bandhan-design-system/demo/)**
 
 A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.
 
 It is a portfolio project that shows the full lifecycle of a design system: design tokens, accessible components, tests, documentation in Storybook, versioning with a changelog, and guidance for using it correctly (including for AI assistants).
 
-> **Status:** in progress. Tokens, seven components and the Storybook docs are done; the data table pattern and usage guidance are next.
+> **Status:** in progress. Tokens, seven components, Storybook docs, the data table pattern, usage guidelines, the ESLint rule, the AI skill and the comparison page are done; final polish before v1.0.0 is next.
 
 ## What's inside
 
@@ -31,7 +31,7 @@ It is a portfolio project that shows the full lifecycle of a design system: desi
 - [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for tests
 - [ESLint](https://eslint.org/) with TypeScript, React Hooks and accessibility (jsx-a11y) rules
 - [Changesets](https://github.com/changesets/changesets) for versioning and the changelog
-- GitHub Actions and GitHub Pages for hosting Storybook
+- GitHub Actions and GitHub Pages for hosting Storybook and the comparison page
 
 ## Install
 
@@ -121,6 +121,8 @@ npm install
 | `npm run dev` | Starts the local playground at http://localhost:5173 |
 | `npm run storybook` | Starts Storybook at http://localhost:6006 |
 | `npm run build-storybook` | Builds the static Storybook site into `storybook-static/` |
+| `npm run dev:demo` | Starts the with-and-without comparison page locally |
+| `npm run build:demo` | Builds the comparison page into `storybook-static/demo/` (run after `build-storybook`) |
 | `npm test` | Runs all tests once |
 | `npm run test:watch` | Runs tests and re-runs them when files change |
 | `npm run lint` | Checks code with ESLint |
@@ -133,10 +135,12 @@ npm install
 ```
 .changeset/        Pending changes for the next release
 .storybook/        Storybook configuration
+demo/              Comparison page entry, and the hand-built "without" page
 src/
   tokens/          Design tokens as CSS custom properties
   components/      Components, each with its tests, stories and docs
   patterns/        Complete screens built from the components (data table)
+  demo/            The "with" side of the comparison page
   docs/            Storybook pages: introduction, foundations and guidelines
   test/            Test setup
 eslint-plugin/     ESLint rule against hard-coded colors, shipped in the package

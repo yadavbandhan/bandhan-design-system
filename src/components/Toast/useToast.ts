@@ -1,0 +1,15 @@
+import { useContext } from 'react';
+import { ToastContext } from './toast-context';
+import type { ToastContextValue } from './toast-context';
+
+/**
+ * Shows toasts from anywhere inside a ToastProvider:
+ * `const { toast } = useToast(); toast({ title: 'Saved', tone: 'success' });`
+ */
+export function useToast(): ToastContextValue {
+  const context = useContext(ToastContext);
+  if (!context) {
+    throw new Error('useToast must be used inside a <ToastProvider>.');
+  }
+  return context;
+}

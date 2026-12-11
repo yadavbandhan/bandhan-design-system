@@ -14,3 +14,4 @@ export * from './components/Badge';
 export * from './components/Card';
 export * from './components/Table';
 export * from './components/Dialog';
+export * from './components/Toast';

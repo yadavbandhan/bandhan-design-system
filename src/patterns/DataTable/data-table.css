@@ -1,0 +1,107 @@
+/* Layout for the data table pattern. Uses only design tokens. */
+.dt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-family-sans);
+  color: var(--color-text);
+}
+
+.dt-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.dt-heading {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+}
+
+.dt-heading:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.dt-summary {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.dt-search {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.dt-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.dt-empty,
+.dt-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.dt-empty strong,
+.dt-error strong {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+.dt-empty strong {
+  color: var(--color-text);
+}
+
+/* The error title keeps the error text color: it is the tested pair on the tint. */
+.dt-error strong {
+  color: inherit;
+}
+
+.dt-error {
+  padding: var(--space-10) var(--space-4);
+  border: var(--border-width) solid var(--color-error-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-error-subtle);
+  color: var(--color-error-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.dt-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.dt-page {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-footer {
+  display: flex;
+  justify-content: flex-end;
+}

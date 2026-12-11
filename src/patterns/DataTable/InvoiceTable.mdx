@@ -1,0 +1,56 @@
+import { Canvas, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as DataTableStories from './InvoiceTable.stories';
+
+<Meta of={DataTableStories} />
+
+# Data table
+
+A complete list page for structured data: search, filters, sorting, pagination, and every state a real request can end in. It is built only from the system's components (`Table`, `Input`, `Button`, `Badge`) and tokens.
+
+This is a **pattern**, not a component: a tested recipe to copy and adapt, because every app loads, filters and pages its data differently. The full source is [InvoiceTable.tsx](https://github.com/yadavbandhan/bandhan-design-system/blob/main/src/patterns/DataTable/InvoiceTable.tsx).
+
+<Canvas of={DataTableStories.Interactive} />
+
+## Anatomy
+
+1. **Heading and result count**: "Showing 11–20 of 48 invoices", announced to screen readers after every change.
+2. **Toolbar**: a search field and status filter toggles.
+3. **Table**: sortable columns, row headers, aligned numbers, status badges.
+4. **Pagination**: Previous, Next and "Page 2 of 5".
+
+## Every state
+
+| State | What people see | Why |
+|---|---|---|
+| **Loading** | Placeholder rows, as many as a page holds | The layout doesn't jump when data arrives, and old rows are never mistaken for new |
+| **Ready** | The current page of rows | |
+| **No results** | "No invoices match your filters" with **Clear filters** | Says why it's empty and offers the way out |
+| **Empty** | "No invoices yet. Invoices you create will appear here." | A new account isn't an error: explain what will appear |
+| **Error** | "Couldn't load invoices" with **Try again**; the controls are disabled | Says what happened, that nothing was lost, and what to do |
+
+## Behavior
+
+- **Any change goes back to page 1.** Searching on page 4 and staying there would often show an empty page.
+- **Search matches customer and invoice number**, ignoring case.
+- **Sorting starts ascending**; the newest invoices show first by default.
+- **Answers to old requests are ignored**, so a slow response can't overwrite a newer one.
+
+## Accessibility
+
+- The result count is in a `role="status"` region, so screen readers announce "Showing 1 invoice" after typing a search, without moving focus.
+- Status filters are toggle buttons (`aria-pressed`) in a group named "Filter by status".
+- The search field has a label ("Search invoices"), visually hidden because the placeholder and position make its purpose clear.
+- While loading, the table is `aria-busy` and announces "Loading invoices…".
+- The error message is a `role="alert"`, announced as soon as it appears.
+- **Focus is never lost.** After **Try again**, focus moves to the "Invoices" heading when the data loads, or stays on **Try again** if it fails again.
+- Pagination is a `<nav>` named "Pagination", with buttons disabled at the first and last page.
+
+## Adapting it
+
+- Pass your own `loadInvoices` (any function that returns a promise of rows): `fetch`, React Query, a server action.
+- For large data sets, move search, filtering, sorting and paging to the server: send them with the request instead of filtering in the browser. The UI stays the same.
+- Keep `loadingRows` equal to the page size.
+
+## Examples
+
+<Stories includePrimary={false} />

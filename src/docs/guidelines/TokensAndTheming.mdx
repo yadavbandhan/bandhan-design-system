@@ -1,0 +1,93 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Tokens and theming" />
+
+# Tokens and theming
+
+Design tokens are CSS custom properties for every color, size and shadow. Using them, and only them, is what keeps an app consistent, accessible and ready for dark mode.
+
+## Setup
+
+```tsx
+// Once, at the root of the app:
+import '@yadavbandhan/design-system/styles.css';
+```
+
+## Use semantic tokens
+
+Semantic tokens are named for their **purpose**, and each theme sets them to the right value.
+
+```css
+/* Do: semantic tokens follow the theme and passed the contrast tests. */
+.summary {
+  color: var(--color-text-muted);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-subtle);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+/* Don't: hand-written values ignore dark mode and skip the contrast checks. */
+.summary {
+  color: #6b7280;
+  background: white;
+  padding: 15px;
+  border-radius: 7px;
+}
+```
+
+| Need | Token family | Example |
+|---|---|---|
+| Text color | `--color-text*` | `--color-text`, `--color-text-muted` |
+| Backgrounds | `--color-surface*` | `--color-surface`, `--color-surface-raised` |
+| Borders | `--color-border*` | `--color-border-subtle`, `--color-border-strong` |
+| Brand and selection | `--color-accent*` | `--color-accent`, `--color-accent-subtle` |
+| Status | `--color-{success,warning,error}-*` | `--color-error-text`, `--color-success-subtle` |
+| Space | `--space-{n}`, n × 4px | `--space-2` (8px), `--space-6` (24px) |
+| Type | `--font-size-*` with `--line-height-*` | `--font-size-sm` with `--line-height-sm` |
+| Corners and depth | `--radius-*`, `--shadow-0` to `--shadow-3` | `--radius-md`, `--shadow-2` |
+
+**Primitives** (`--accent-600`, `--neutral-200`) are the raw scales the themes are built from. Don't use them in app code: they don't change with the theme.
+
+## Pair colors as designed
+
+Contrast is only tested for pairs that belong together. Text on its matching background is safe; mixing families is not.
+
+- `--color-text-on-accent` on `--color-accent` ✓
+- `--color-error-text` on `--color-error-subtle` ✓
+- `--color-text-muted` on `--color-accent` ✗ (untested, likely too faint)
+
+See every tested pair in [Foundations/Colors](?path=/docs/foundations-colors--docs).
+
+## Dark mode
+
+```html
+<html data-theme="dark">
+```
+
+- The attribute can go on any element, to make just that part dark or light.
+- There's no automatic switch based on the operating system on purpose: the app decides, and can follow `prefers-color-scheme` itself and let users override it.
+- Because components and your CSS use semantic tokens, nothing else needs to change.
+
+## Enforce it
+
+Turn on the ESLint rule that flags hand-written colors in React styles, style objects and `css`/`styled` templates:
+
+```js
+// eslint.config.js
+import designSystem from '@yadavbandhan/design-system/eslint-plugin';
+
+export default [
+  // …your other config
+  designSystem.configs.recommended,
+];
+```
+
+```
+✖ Hard-coded color "#3656e2". Use a design token such as var(--color-text)
+  or var(--color-accent), so it follows the theme and stays accessible.
+```
+
+## Need a value that isn't there?
+
+Use the closest token first. If a real need keeps coming up, add a token to the system (with its contrast pairs tested) rather than a one-off value in an app.

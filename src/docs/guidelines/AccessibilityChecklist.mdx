@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Accessibility checklist" />
+
+# Accessibility checklist
+
+The components handle most accessibility for you. This is the part that is still yours, for every screen you build. The target is **WCAG 2.2 level AA**.
+
+## Already done by the system
+
+- Keyboard support, visible focus rings and correct ARIA in every component.
+- Text and UI colors that meet 4.5:1 and 3:1 contrast in both themes, when used as designed.
+- Focus management in Dialog, live announcements in Toast and Table sorting.
+- Reduced motion: animations stop or shorten when the user asks for less motion.
+
+## Your checklist
+
+### Structure
+- [ ] The page has one `<h1>`, and headings go in order without skipping levels (set `headingLevel` on Cards).
+- [ ] Main areas use landmarks: `<header>`, `<nav>`, `<main>`, `<footer>`.
+- [ ] The page has a `<title>` that says where the user is.
+
+### Keyboard
+- [ ] Everything works with Tab, Shift+Tab, Enter, Space and Escape, with no mouse.
+- [ ] Focus order follows the visual order.
+- [ ] Focus is never lost: after something disappears (a closed dialog, a deleted row), move focus somewhere sensible.
+
+### Text alternatives
+- [ ] Every Input has a real `label` (use `hideLabel` only when the purpose is obvious).
+- [ ] Icon-only buttons have an `aria-label`.
+- [ ] Informative images have `alt` text; decorative ones have `alt=""`.
+- [ ] Every Table has a `caption`.
+
+### Color and content
+- [ ] Status is never shown by color alone: say it in words (Badge text, error messages with icons).
+- [ ] Only token pairs listed in [Foundations/Colors](?path=/docs/foundations-colors--docs) are used for text on backgrounds.
+- [ ] Links and buttons say where they go or what they do, without context ("Delete project", not "Click here").
+
+### Changes and timing
+- [ ] Results of searches and filters are announced (a `role="status"` region, as in the data table pattern).
+- [ ] Errors are announced and shown next to the field.
+- [ ] Nothing important disappears on a timer; toasts pause on hover and focus, and toasts with actions stay.
+
+### Zoom and small screens
+- [ ] The page works at 200% zoom and 320px wide without horizontal scrolling (tables scroll inside their own area).
+- [ ] Touch targets are at least 24×24px (WCAG 2.5.8); controls default to 32–48px.
+
+## How to test
+
+1. **Keyboard:** unplug the mouse and complete the main task.
+2. **Screen reader:** NVDA or Narrator on Windows, VoiceOver on Mac and iPhone, TalkBack on Android.
+3. **Automated:** the Accessibility tab in Storybook, or axe in your own tests. Automated tools catch about a third of issues, so they never replace steps 1 and 2.
+4. **Zoom:** 200% in the browser, and a 320px-wide window.

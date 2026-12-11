@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Writing" />
+
+# Writing
+
+Interface text is part of the design. Plain, specific words make the components work.
+
+## Voice
+
+- **Plain and direct.** Short words, short sentences, active voice: "We couldn't save your changes", not "An error was encountered".
+- **Specific.** Say exactly what happened and what to do.
+- **Calm.** No blame, no exclamation marks, no jokes in errors.
+- **Sentence case** everywhere: "Create project", not "Create Project".
+
+## Buttons
+
+Name the action with a verb, and the object when it helps.
+
+| Do | Don't |
+|---|---|
+| Delete project | OK |
+| Send invite | Submit |
+| Save changes | Yes |
+| Try again | Retry? |
+
+In a dialog, the button repeats the title's verb: "Delete project?" → **Delete project**.
+
+## Errors
+
+Say what went wrong and how to fix it, in one or two sentences, next to the problem.
+
+| Do | Don't |
+|---|---|
+| Enter an email address like name@example.com. | Invalid input. |
+| Choose a date after today. | Date error. |
+| Couldn't load invoices. Check your connection and try again. Nothing was changed. | Something went wrong. |
+
+## Empty states
+
+Explain what will appear and how to get started; don't just say "No data".
+
+- **First use:** "No invoices yet. Invoices you create will appear here."
+- **No results:** "No invoices match your filters." plus a **Clear filters** button.
+
+## Toasts
+
+Lead with the outcome, in a few words: "Changes saved", "Link copied", "Message deleted". Add a description only when it adds something.
+
+## Labels and hints
+
+- Labels are short nouns: "Email", "Workspace name". No colons, no "Please enter".
+- Hints explain format or purpose: "We'll send the invite here." Keep them visible; don't hide them in placeholders.
+
+## Numbers and dates
+
+- Format for the reader's locale: `₹12,500`, `2 Dec 2026`.
+- Align numbers to the end of table columns.

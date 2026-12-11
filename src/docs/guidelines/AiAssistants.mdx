@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Using with AI assistants" />
+
+# Using with AI assistants
+
+AI coding assistants build UI fast, but without guidance they reach for hand-written colors, `<div>` buttons and placeholder-only inputs. The design system ships two things that keep them on track.
+
+## 1. The skill: guidance
+
+The package includes a skill file, written for AI assistants, that explains how to use the system: setup, which component to choose, every component's required props, the token rules, writing rules and the mistakes to avoid. It always matches the installed version.
+
+```
+node_modules/@yadavbandhan/design-system/skill/SKILL.md
+```
+
+AI assistants don't read `node_modules` on their own, so point them to it once per project. Pick one:
+
+**Claude Code:** copy the skill into the project's skills folder:
+
+```bash
+mkdir -p .claude/skills/bandhan-design-system
+cp node_modules/@yadavbandhan/design-system/skill/SKILL.md .claude/skills/bandhan-design-system/
+```
+
+**Any assistant** that reads `AGENTS.md` or `CLAUDE.md`: add one line:
+
+```md
+This app uses @yadavbandhan/design-system for all UI. Before writing UI code, read and follow
+node_modules/@yadavbandhan/design-system/skill/SKILL.md.
+```
+
+After upgrading the package, copy the skill again (or use the second option, which always reads the installed version).
+
+## 2. The guardrails: enforcement
+
+Guidance can be ignored; checks can't. These catch mistakes whether a person or an assistant wrote the code:
+
+- **TypeScript types:** `label` on Input, `caption` on Table and `title` on Dialog are required, so leaving them out doesn't compile.
+- **The ESLint rule** `no-hardcoded-colors` flags hand-written colors. See [Tokens and theming](?path=/docs/guidelines-tokens-and-theming--docs).
+- **Safe defaults:** Button is `type="button"`, Dialog manages focus, Toast pauses on hover. There is less to get wrong.
+
+Use both: the skill helps the assistant get it right the first time; the guardrails catch what slips through.

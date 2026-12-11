@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Choosing components" />
+
+# Choosing components
+
+Start from what the user is trying to do, then pick the component.
+
+| The user wants to… | Use | Not |
+|---|---|---|
+| Do something on this page (save, send, delete, open) | [Button](?path=/docs/components-button--docs) | A link styled as a button |
+| Go to another page | A link (`<a href>`) | Button with `onClick={navigate}` |
+| Turn a filter or option on and off | Button with `aria-pressed` | A Badge or a styled `<div>` |
+| Type short text | [Input](?path=/docs/components-input--docs) with a `label` | Input with only a placeholder |
+| See the status of an item | [Badge](?path=/docs/components-badge--docs), with the status in words | A colored dot alone |
+| See related content grouped together | [Card](?path=/docs/components-card--docs) | Nested cards, or a whole card as a link |
+| Compare many items across the same attributes | [Table](?path=/docs/components-table--docs) | A table for page layout |
+| Browse, search and filter a long list | [Data table pattern](?path=/docs/patterns-data-table--docs) | A table with thousands of rows and no paging |
+| Confirm something destructive, or finish a short task | [Dialog](?path=/docs/components-dialog--docs) | A dialog for messages the user didn't ask for |
+| Know an action worked | [Toast](?path=/docs/components-toast--docs) | A toast for errors that need fixing |
+| Fix a mistake in a form | The Input's `error` | A toast, which disappears |
+
+## Rules of thumb
+
+- **One primary button per area.** If everything is primary, nothing is.
+- **Prefer native elements.** The components render real `<button>`, `<input>`, `<table>` and `<dialog>` elements, which bring keyboard and screen reader support for free. Don't recreate them with `<div>`s.
+- **Don't interrupt.** Messages go inline or in a toast; dialogs only when a decision is needed.
+- **Every state is designed.** Loading, empty, no results and error states are part of the screen, not edge cases. See the data table pattern.

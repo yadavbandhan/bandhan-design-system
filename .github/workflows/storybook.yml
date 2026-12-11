@@ -1,5 +1,6 @@
-# Checks every push and pull request, and publishes Storybook to GitHub Pages
-# from main: https://yadavbandhan.github.io/bandhan-design-system/
+# Checks every push and pull request, and publishes Storybook and the
+# comparison page to GitHub Pages from main:
+# https://yadavbandhan.github.io/bandhan-design-system/ and .../demo/
 
 name: Checks and Storybook
 
@@ -34,6 +35,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook
+      # The comparison page, served at /demo/ next to Storybook.
+      - run: npm run build:demo
 
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

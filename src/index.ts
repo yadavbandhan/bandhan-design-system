@@ -9,3 +9,4 @@ import { version as packageVersion } from '../package.json';
 export const version: string = packageVersion;
 
 export * from './components/Button';
+export * from './components/Input';

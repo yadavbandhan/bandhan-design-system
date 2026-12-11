@@ -1,0 +1,97 @@
+.bds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-family-sans);
+}
+
+.bds-field__label {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.bds-field__required {
+  color: var(--color-error-text);
+}
+
+.bds-field__hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-text-muted);
+}
+
+.bds-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-error-text);
+}
+
+.bds-field__error > svg {
+  flex: none;
+  width: 1rem;
+  height: var(--line-height-sm);
+}
+
+.bds-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  /* 16px stops iOS Safari from zooming in when the field gets focus. */
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.bds-input--sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.bds-input--lg {
+  height: var(--size-control-lg);
+  padding: 0 var(--space-4);
+}
+
+.bds-input::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+.bds-input:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.bds-input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Error: the border uses the error text color, which meets 3:1 on surfaces. */
+.bds-input[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.bds-input:disabled {
+  background: var(--color-surface-disabled);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.bds-field--disabled .bds-field__label {
+  color: var(--color-text-disabled);
+}

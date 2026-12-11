@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as TableStories from './Table.stories';
+
+<Meta of={TableStories} />
+
+# Table
+
+A table for comparing structured data across rows and columns.
+
+<Canvas of={TableStories.Default} />
+
+<Controls />
+
+```tsx
+import { Table, type TableColumn } from '@yadavbandhan/design-system';
+
+const columns: TableColumn<Invoice>[] = [
+  { key: 'customer', header: 'Customer', isRowHeader: true, sortable: true },
+  { key: 'amount', header: 'Amount', align: 'end', cell: (row) => formatMoney(row.amount) },
+];
+
+<Table
+  caption="Invoices"
+  columns={columns}
+  rows={sortedInvoices}
+  getRowKey={(row) => row.id}
+  sort={sort}
+  onSortChange={setSort}
+/>
+```
+
+## When to use
+
+- To compare items across the same attributes: invoices, users, orders.
+- When people need to scan a column, sort, or find one row among many.
+
+## When not to use
+
+- **For page layout.** Use CSS grid or flexbox; screen readers announce tables as data.
+- **For a handful of items with one or two facts each.** A list or cards are easier to read, especially on phones.
+- **For key-value details of one item.** Use a description list (`<dl>`).
+
+## Sorting
+
+The table does not sort rows itself. It shows sort buttons on `sortable` columns and calls `onSortChange` with the new sort; your code sorts the rows (or asks the server) and passes them back. That keeps it working with server-side data and large lists.
+
+## Good practice
+
+- Align numbers to the end (`align: 'end'`) so digits line up; the table uses tabular figures.
+- Mark the column that names each row with `isRowHeader`, such as the customer name.
+- Always pass an `emptyMessage` that says what to do next.
+
+## Accessibility
+
+- The `caption` is required and names the table. Hide it with `hideCaption` only if a visible heading right above says the same.
+- Header cells use `scope="col"`, row headers `scope="row"`, so screen readers read "Customer: Ravi Kumar, Amount: ₹4,800".
+- Sortable headers are real buttons; the current sort is announced with `aria-sort` on the header cell.
+- On small screens the table scrolls sideways. The scroll area is focusable and named by the caption, so keyboard users can scroll it with the arrow keys.
+
+## Examples
+
+<Stories includePrimary={false} />

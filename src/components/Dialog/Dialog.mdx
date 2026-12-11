@@ -1,0 +1,68 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as DialogStories from './Dialog.stories';
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+A modal window that asks the user to confirm, decide or fill something in before going back to the page.
+
+<Canvas of={DialogStories.Confirm} />
+
+<Controls />
+
+```tsx
+import { Button, Dialog } from '@yadavbandhan/design-system';
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Delete project</Button>
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Delete project?"
+  description="This removes the project and its 24 files. You can't undo this."
+  footer={
+    <>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="danger" onClick={deleteProject}>Delete project</Button>
+    </>
+  }
+/>
+```
+
+## When to use
+
+- To confirm a destructive or important action: deleting, publishing, leaving with unsaved changes.
+- For a short task that belongs to the current page, such as renaming a file.
+
+## When not to use
+
+- **For information the user didn't ask for.** Use a Toast or an inline message; dialogs interrupt.
+- **For long or multi-step tasks.** Use a full page, which can be bookmarked and doesn't lose work on Escape.
+- **Inside another dialog.** Close the first one, or rethink the flow.
+
+## Writing
+
+- The title asks the question or names the task: "Delete project?", "Rename file".
+- Buttons say what they do: "Delete project", not "OK". Put Cancel first and the main action last.
+
+## Accessibility
+
+Built on the browser's native `<dialog>` element with `showModal()`, which provides:
+
+- **Focus trap**: Tab stays inside the dialog.
+- **Escape** closes it.
+- **The rest of the page is inert**: hidden from screen readers and not clickable.
+
+On top of that, this component:
+
+- Names the dialog with its `title` and describes it with `description`, which screen readers read on opening.
+- Moves focus into the dialog (to `initialFocusRef` if given, otherwise the first control) and **returns focus** to where it was on closing, usually the button that opened it.
+- Has a close button with an accessible name ("Close", or `closeLabel` for other languages).
+- Closes on a backdrop click (turn off with `closeOnBackdropClick={false}` for forms), but not when a text selection is dragged out of it.
+- Locks page scrolling while open.
+
+## Examples
+
+<Stories includePrimary={false} />

@@ -7,3 +7,5 @@ import { version as packageVersion } from '../package.json';
 
 /** The installed version of the design system, e.g. "0.1.0". */
 export const version: string = packageVersion;
+
+export * from './components/Button';

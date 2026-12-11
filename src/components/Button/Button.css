@@ -1,0 +1,117 @@
+.bds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--size-control-md);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.bds-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Sizes */
+.bds-button--sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+}
+
+.bds-button--lg {
+  height: var(--size-control-lg);
+  padding: 0 var(--space-5);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+.bds-button--full {
+  width: 100%;
+}
+
+/* Variants */
+.bds-button--primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.bds-button--primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.bds-button--primary:active {
+  background: var(--color-accent-active);
+}
+
+.bds-button--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.bds-button--ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.bds-button--secondary:hover,
+.bds-button--ghost:hover {
+  background: var(--color-surface-hover);
+}
+
+.bds-button--secondary:active,
+.bds-button--ghost:active {
+  background: var(--color-surface-active);
+}
+
+.bds-button--danger {
+  background: var(--color-error-solid);
+  color: var(--color-error-on-solid);
+}
+
+/* Mixing in the text color moves the background away from the label color
+   in both themes (darker in light, lighter in dark), so contrast only rises. */
+.bds-button--danger:hover {
+  background: color-mix(in oklch, var(--color-error-solid), var(--color-text) 12%);
+}
+
+.bds-button--danger:active {
+  background: color-mix(in oklch, var(--color-error-solid), var(--color-text) 22%);
+}
+
+/* Disabled and loading */
+.bds-button:disabled {
+  background: var(--color-surface-disabled);
+  border-color: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.bds-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Icons */
+.bds-button__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.bds-button__icon > svg {
+  width: 1.25em;
+  height: 1.25em;
+}

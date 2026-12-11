@@ -8,3 +8,4 @@
  */
 @import './tokens/index.css';
 @import './components/base.css';
+@import './components/Button/Button.css';

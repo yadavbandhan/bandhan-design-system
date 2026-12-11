@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRightIcon, PlusIcon, TrashIcon } from '../../docs/story-icons';
 import { Button } from './Button';
@@ -85,6 +86,30 @@ export const IconOnly: Story = {
     'aria-label': 'Add item',
     children: <PlusIcon />,
   },
+};
+
+function ToggleGroup() {
+  const [selected, setSelected] = useState('All');
+  return (
+    <div role="group" aria-label="Filter by status" className="story-row">
+      {['All', 'Paid', 'Pending', 'Overdue'].map((status) => (
+        <Button
+          key={status}
+          variant="secondary"
+          size="sm"
+          aria-pressed={selected === status}
+          onClick={() => setSelected(status)}
+        >
+          {status}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
+/** With aria-pressed, a secondary or ghost button works as a toggle, e.g. for filters. Screen readers hear "pressed". */
+export const Toggle: Story = {
+  render: () => <ToggleGroup />,
 };
 
 export const Loading: Story = {

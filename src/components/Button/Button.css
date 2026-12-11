@@ -115,3 +115,17 @@
   width: 1.25em;
   height: 1.25em;
 }
+
+/* Toggle buttons (aria-pressed="true"), such as a filter that is on.
+   Accent text on the accent tint meets 4.5:1 in both themes. */
+.bds-button--secondary[aria-pressed='true'],
+.bds-button--ghost[aria-pressed='true'] {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--color-text-accent);
+}
+
+.bds-button--secondary[aria-pressed='true']:hover,
+.bds-button--ghost[aria-pressed='true']:hover {
+  background: var(--color-accent-subtle-hover);
+}

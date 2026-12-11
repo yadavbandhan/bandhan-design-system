@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from './Button';
@@ -120,6 +120,22 @@ describe('Button', () => {
     const button = screen.getByRole('button', { name: 'Next' });
     expect(button.firstElementChild).toContainElement(screen.getByTestId('start'));
     expect(button.lastElementChild).toContainElement(screen.getByTestId('end'));
+  });
+
+  it('works as a toggle button with aria-pressed', async () => {
+    function Toggle() {
+      const [on, setOn] = useState(false);
+      return (
+        <Button variant="secondary" aria-pressed={on} onClick={() => setOn(!on)}>
+          Overdue only
+        </Button>
+      );
+    }
+    render(<Toggle />);
+    const button = screen.getByRole('button', { name: 'Overdue only' });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('passes through native props, class names and the ref', () => {

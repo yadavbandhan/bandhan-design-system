@@ -49,12 +49,14 @@ The table does not sort rows itself. It shows sort buttons on `sortable` columns
 - Align numbers to the end (`align: 'end'`) so digits line up; the table uses tabular figures.
 - Mark the column that names each row with `isRowHeader`, such as the customer name.
 - Always pass an `emptyMessage` that says what to do next.
+- While data loads, set `loading`: the table shows placeholder rows and hides old rows, so stale data is never mistaken for new. See **Patterns/Data table** for loading, empty and error states together.
 
 ## Accessibility
 
 - The `caption` is required and names the table. Hide it with `hideCaption` only if a visible heading right above says the same.
 - Header cells use `scope="col"`, row headers `scope="row"`, so screen readers read "Customer: Ravi Kumar, Amount: ₹4,800".
 - Sortable headers are real buttons; the current sort is announced with `aria-sort` on the header cell.
+- While `loading`, the table is marked `aria-busy` and screen readers hear "Loading…" (`loadingLabel`); the placeholder rows are hidden from them.
 - On small screens the table scrolls sideways. The scroll area is focusable and named by the caption, so keyboard users can scroll it with the arrow keys.
 
 ## Examples

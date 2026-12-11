@@ -129,3 +129,44 @@ th.bds-table__cell {
   width: 1rem;
   height: 1rem;
 }
+
+/* Loading: placeholder rows that pulse gently (steady with reduced motion). */
+.bds-table__loading {
+  padding: 0;
+  border: 0;
+}
+
+.bds-skeleton {
+  display: inline-block;
+  width: 70%;
+  max-width: 10rem;
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-active);
+  vertical-align: middle;
+  animation: bds-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.bds-table__skeleton-row:nth-child(3n) .bds-skeleton {
+  width: 50%;
+}
+
+.bds-table__skeleton-row:nth-child(3n + 1) .bds-skeleton {
+  width: 85%;
+}
+
+.bds-table tbody tr.bds-table__skeleton-row:hover > .bds-table__cell {
+  background: transparent;
+}
+
+@keyframes bds-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bds-skeleton {
+    animation: none;
+  }
+}

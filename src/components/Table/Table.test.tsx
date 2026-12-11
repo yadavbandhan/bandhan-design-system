@@ -158,3 +158,55 @@ describe('Table', () => {
     expect(screen.getByRole('region')).toHaveClass('bds-table-wrapper', 'tall');
   });
 });
+
+describe('Table loading state', () => {
+  const loadingColumns: TableColumn<Invoice>[] = [
+    { key: 'customer', header: 'Customer' },
+    { key: 'amount', header: 'Amount', align: 'end' },
+  ];
+
+  function renderLoading(props: Partial<TableProps<Invoice>> = {}) {
+    return render(
+      <Table
+        caption="Invoices"
+        columns={loadingColumns}
+        rows={rows}
+        getRowKey={(row) => row.id}
+        loading
+        {...props}
+      />,
+    );
+  }
+
+  it('marks the table busy and tells screen readers it is loading', () => {
+    renderLoading();
+    const table = screen.getByRole('table', { name: 'Invoices' });
+    expect(table).toHaveAttribute('aria-busy', 'true');
+    expect(within(table).getByRole('cell', { name: 'Loading…' })).toBeInTheDocument();
+  });
+
+  it('hides existing rows so stale data is not mistaken for new', () => {
+    renderLoading();
+    expect(screen.queryByText('Asha')).not.toBeInTheDocument();
+  });
+
+  it('shows the requested number of placeholder rows, hidden from screen readers', () => {
+    const { container } = renderLoading({ loadingRows: 3 });
+    const skeletonRows = container.querySelectorAll('.bds-table__skeleton-row');
+    expect(skeletonRows).toHaveLength(3);
+    skeletonRows.forEach((row) => expect(row).toHaveAttribute('aria-hidden', 'true'));
+    // Only the header row and the "Loading…" row are visible to assistive technology.
+    expect(screen.getAllByRole('row')).toHaveLength(2);
+  });
+
+  it('shows the empty message instead of placeholders when loading is false and there are no rows', () => {
+    renderLoading({ loading: false, rows: [], emptyMessage: 'No invoices.' });
+    expect(screen.getByRole('table')).not.toHaveAttribute('aria-busy');
+    expect(screen.getByRole('cell', { name: 'No invoices.' })).toBeInTheDocument();
+  });
+
+  it('lets the loading label be translated', () => {
+    renderLoading({ loadingLabel: 'Wird geladen…' });
+    expect(screen.getByRole('cell', { name: 'Wird geladen…' })).toBeInTheDocument();
+  });
+});

@@ -82,6 +82,11 @@ export const Compact: Story = {
   args: { rows: invoices, density: 'compact' },
 };
 
+/** Placeholder rows while data loads. Match loadingRows to the page size so the layout doesn't jump. */
+export const Loading: Story = {
+  args: { loading: true, loadingRows: 4 },
+};
+
 export const Empty: Story = {
   args: { rows: [], emptyMessage: 'No invoices yet. Create one to get started.' },
 };

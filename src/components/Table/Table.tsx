@@ -45,6 +45,15 @@ export interface TableProps<Row> {
   stickyHeader?: boolean;
   /** Shown in place of rows when there are none. */
   emptyMessage?: ReactNode;
+  /**
+   * Shows placeholder rows while data loads, and marks the table busy.
+   * Existing rows are hidden, so stale data is never mistaken for new.
+   */
+  loading?: boolean;
+  /** How many placeholder rows to show while loading. Match the expected page size. Default 5. */
+  loadingRows?: number;
+  /** Read out to screen readers while loading. Default "Loading…". */
+  loadingLabel?: string;
   /** Class for the scroll wrapper around the table. */
   className?: string;
 }
@@ -95,6 +104,9 @@ export function Table<Row>({
   density = 'comfortable',
   stickyHeader = false,
   emptyMessage = 'No results.',
+  loading = false,
+  loadingRows = 5,
+  loadingLabel = 'Loading…',
   className,
 }: TableProps<Row>) {
   const captionId = useId();
@@ -122,6 +134,7 @@ export function Table<Row>({
           `bds-table--${density}`,
           stickyHeader && 'bds-table--sticky-header',
         )}
+        aria-busy={loading || undefined}
       >
         <caption id={captionId} className={cx('bds-table__caption', hideCaption && 'bds-visually-hidden')}>
           {caption}
@@ -160,7 +173,27 @@ export function Table<Row>({
           </tr>
         </thead>
         <tbody>
-          {rows.length === 0 ? (
+          {loading ? (
+            <>
+              <tr>
+                <td className="bds-table__loading" colSpan={columns.length}>
+                  <span className="bds-visually-hidden">{loadingLabel}</span>
+                </td>
+              </tr>
+              {Array.from({ length: loadingRows }, (_, index) => (
+                <tr key={index} className="bds-table__skeleton-row" aria-hidden="true">
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className={cx('bds-table__cell', `bds-table__cell--${column.align ?? 'start'}`)}
+                    >
+                      <span className="bds-skeleton" />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </>
+          ) : rows.length === 0 ? (
             <tr>
               <td className="bds-table__empty" colSpan={columns.length}>
                 {emptyMessage}

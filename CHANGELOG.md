@@ -1,5 +1,12 @@
 # @yadavbandhan/design-system
 
+## 0.3.0
+
+### Minor Changes
+
+- 61d0227: `Button`: secondary and ghost buttons with `aria-pressed="true"` now show a selected style, so they work as toggle buttons, for example in a row of filters.
+- c93789e: `Table`: add a `loading` state. It shows placeholder rows (`loadingRows`, default 5) that pulse gently, hides existing rows, marks the table `aria-busy` and tells screen readers it is loading (`loadingLabel`).
+
 ## 0.2.0
 
 ### Minor Changes

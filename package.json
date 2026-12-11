@@ -1,6 +1,6 @@
 {
   "name": "@yadavbandhan/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.",
   "keywords": [
     "design-system",

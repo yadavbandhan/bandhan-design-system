@@ -1,5 +1,17 @@
 # @yadavbandhan/design-system
 
+## 0.2.0
+
+### Minor Changes
+
+- 7d8d159: Add `Badge`: a short status label in neutral, accent, success, warning and error tones, each in subtle and solid styles.
+- ae03740: Add `Button`: primary, secondary, ghost and danger variants in three sizes, with optional icons, full width and a loading state that keeps keyboard focus.
+- 7837bd5: Add `Card`: a surface for grouping content, with an optional heading, description, header actions and footer, three paddings and three elevations. Section and article cards are named by their heading.
+- f116ef4: Add `Dialog`: a modal built on the native `<dialog>` element. It traps focus, closes on Escape, the close button or a backdrop click, returns focus to where it was, locks page scroll and lets you choose the first focused element.
+- 563a369: Add `Input`: a text field with a required visible label, hint text and an error message, linked to the input for screen readers, in three sizes.
+- 2b239ae: Add `Table`: a data table built from column definitions, with a required caption, row headers, end-aligned numbers, an empty message, compact density, a sticky header and controlled sorting announced with `aria-sort`. It scrolls sideways on small screens and can be scrolled with the keyboard.
+- f2bcad2: Add `ToastProvider` and `useToast()` for short notifications. Toasts are announced politely through a live region that is always on the page, close by themselves (pausing on hover and focus), stay open when they have an action, and can be dismissed by button or by id.
+
 ## 0.1.0
 
 ### Minor Changes

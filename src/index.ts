@@ -11,3 +11,4 @@ export const version: string = packageVersion;
 export * from './components/Button';
 export * from './components/Input';
 export * from './components/Badge';
+export * from './components/Card';

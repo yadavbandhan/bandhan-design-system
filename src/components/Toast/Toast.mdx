@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ToastStories from './Toast.stories';
+
+<Meta of={ToastStories} />
+
+# Toast
+
+A short message that confirms what just happened, then goes away by itself.
+
+<Canvas of={ToastStories.Tones} />
+
+<Controls />
+
+```tsx
+import { ToastProvider, useToast } from '@yadavbandhan/design-system';
+
+// Once, around the app:
+<ToastProvider>
+  <App />
+</ToastProvider>
+
+// Anywhere inside it:
+const { toast } = useToast();
+toast({ title: 'Changes saved', tone: 'success' });
+toast({ title: 'Message deleted', action: { label: 'Undo', onClick: undo } });
+```
+
+## When to use
+
+- To confirm that an action worked: "Changes saved", "Link copied", "Invite sent".
+- To offer a quick undo for something that just happened.
+- For background events the user should know about, such as an upload finishing.
+
+## When not to use
+
+- **For errors the user must fix.** Show them next to the problem, like an Input error, where they stay until fixed.
+- **For anything the user must read or decide.** Toasts disappear; use a Dialog or an inline message.
+- **As the only place for an important action.** A toast can be missed. Undo is fine; "Confirm payment" is not.
+
+## Writing
+
+- Lead with the outcome in a few words: "Changes saved". Add a description only when it helps.
+- Say it in words, not only with the tone's color and icon.
+
+## Accessibility
+
+- Toasts appear in a region named "Notifications" that is always on the page, with `aria-live="polite"`, so screen readers announce each new toast without interrupting.
+- Toasts close after 5 seconds, but **pause while hovered or focused**, so people who read slowly or use a keyboard have time (WCAG 2.2.1).
+- A toast with an action never closes by itself, so the action can't vanish before someone reaches it.
+- Each toast has a dismiss button with an accessible name. Icons are decorative and use colors that meet 3:1.
+- Toasts stay out of the way: the region lets clicks pass through everywhere except on the toasts.
+
+## Examples
+
+<Stories includePrimary={false} />

@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as CardStories from './Card.stories';
+
+<Meta of={CardStories} />
+
+# Card
+
+A surface that groups related content: a plan, a profile, a settings section.
+
+<Canvas of={CardStories.Default} />
+
+<Controls />
+
+```tsx
+import { Button, Card } from '@yadavbandhan/design-system';
+
+<Card
+  as="section"
+  heading="Team members"
+  description="4 people have access."
+  actions={<Button size="sm" variant="secondary">Invite</Button>}
+  footer={<Button>Save</Button>}
+>
+  …
+</Card>
+```
+
+## When to use
+
+- To group content that belongs together and set it apart from the page.
+- To show a set of similar items, such as plans or projects, in a grid.
+
+## When not to use
+
+- **For a whole page section that needs no separation.** Plain headings and spacing are lighter.
+- **Inside another card.** Nested cards create heavy, boxy layouts; use spacing or a divider.
+- **As one big clickable area.** A clickable card makes every word inside part of one link or button, which is hard to use with screen readers and hides the real actions. Put a link or button inside the card instead.
+
+## Choosing the element
+
+| `as` | Use when |
+|---|---|
+| `div` (default) | The card is only visual grouping |
+| `section` | The card is a named part of the page, such as "Billing". It becomes a landmark |
+| `article` | The content stands on its own, such as a blog post or a product |
+
+## Accessibility
+
+- With `as="section"` or `as="article"`, the card is named by its heading (`aria-labelledby`), so screen readers list it as a landmark.
+- Set `headingLevel` to fit the page outline: if the page heading is an `h1` and the card sits directly under it, use `2`. Skipping levels confuses screen reader navigation.
+- The border uses `--color-border-subtle` because it is decoration; the content inside carries the meaning.
+
+## Examples
+
+<Stories includePrimary={false} />

@@ -1,0 +1,59 @@
+# Publishes the package to npm when a GitHub Release is published.
+# It can also be started by hand from the Actions tab (for example to
+# publish a release that was made before the npm token was set up).
+#
+# Needs one repository secret, NPM_TOKEN: an npm granular access token
+# with read and write access to @yadavbandhan/design-system.
+# Without it, the publish step is skipped instead of failing.
+
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets npm link the package to this exact build (provenance)
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      # The same checks every change must pass.
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Publish
+        if: env.NODE_AUTH_TOKEN != ''
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "::notice::$NAME@$VERSION is already on npm. Nothing to publish."
+          else
+            npm publish --provenance --access public
+          fi
+
+      - name: Skip publish (no NPM_TOKEN secret)
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "::warning::NPM_TOKEN is not set, so nothing was published. Add the secret, then run this workflow again from the Actions tab."

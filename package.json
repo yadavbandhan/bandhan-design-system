@@ -1,14 +1,39 @@
 {
-  "name": "bandhan-design-system",
+  "name": "@yadavbandhan/design-system",
   "version": "0.0.0",
-  "private": true,
   "description": "A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "react",
+    "accessibility",
+    "wcag",
+    "dark-mode"
+  ],
   "author": "Bandhan Yadav",
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -18,11 +43,8 @@
     "typecheck": "tsc -b",
     "changeset": "changeset",
     "release:version": "changeset version",
-    "release:tag": "changeset tag"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "release:tag": "changeset tag",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
@@ -45,6 +67,8 @@
     "eslint-plugin-storybook": "^11.0.4",
     "globals": "^17.15.0",
     "jsdom": "^31.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "storybook": "^11.0.4",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
@@ -58,5 +82,12 @@
     "type": "git",
     "url": "git+https://github.com/yadavbandhan/bandhan-design-system.git"
   },
-  "homepage": "https://yadavbandhan.github.io/bandhan-design-system/"
+  "homepage": "https://yadavbandhan.github.io/bandhan-design-system/",
+  "bugs": {
+    "url": "https://github.com/yadavbandhan/bandhan-design-system/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

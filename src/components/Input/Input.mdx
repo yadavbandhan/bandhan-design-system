@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as InputStories from './Input.stories';
+
+<Meta of={InputStories} />
+
+# Input
+
+A single-line text field, with its label, hint and error message built in.
+
+<Canvas of={InputStories.Default} />
+
+<Controls />
+
+```tsx
+import { Input } from '@yadavbandhan/design-system';
+
+<Input
+  label="Email"
+  type="email"
+  required
+  hint="We'll send the invite here."
+  error={emailError}
+  value={email}
+  onChange={(event) => setEmail(event.target.value)}
+/>
+```
+
+All other props (`type`, `name`, `value`, `onChange`, `autoComplete`...) go to the `<input>`.
+
+## When to use
+
+- For short, free-form text: names, email addresses, search terms, numbers.
+- Set `type` to match the content (`email`, `tel`, `url`, `number`, `search`), so phones show the right keyboard.
+- Set `autoComplete` for personal details (`email`, `name`, `street-address`) so browsers can fill them in.
+
+## When not to use
+
+- **For long text.** Use a textarea.
+- **To pick from a known list.** Use a select, radio buttons or checkboxes, so people can't type something invalid.
+- **Without a visible label.** Placeholder text disappears when people type and is too faint to be a label. Use `hideLabel` only when the purpose is obvious from what is next to it, like a search box beside a Search button.
+
+## Writing errors
+
+- Say what to do, not just what went wrong: "Enter an email address like name@example.com", not "Invalid input".
+- Show errors after the user submits or leaves the field, not on every keystroke.
+
+## Accessibility
+
+- The label is required and linked to the input, so clicking it focuses the field and screen readers announce it.
+- Hint and error text are linked with `aria-describedby`, so they are read out with the field.
+- An error sets `aria-invalid` and shows an icon, so it never relies on color alone.
+- `required` uses the native attribute; the asterisk is hidden from screen readers to avoid "star".
+- Text is 16px, which stops iOS Safari from zooming in on focus.
+- The border uses `--color-border-strong` (3:1), so the field is visible to people with low vision.
+
+## Examples
+
+<Stories includePrimary={false} />

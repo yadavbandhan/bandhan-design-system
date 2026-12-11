@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+  The "without a design system" side of the comparison page.
+
+  This page is deliberately built the quick way, with the shortcuts that are
+  common in real apps: hand-picked colors, <div>s as buttons, placeholders as
+  labels, color-only status and a home-made modal. Don't copy it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billing (without a design system)</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 22px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        background: #fff;
+        color: #333;
+      }
+      body.dark { background: #121212; }
+      .title { font-size: 26px; font-weight: bold; color: #222; margin-bottom: 18px; }
+      .box {
+        background: #fff;
+        border: 1px solid #e3e3e3;
+        border-radius: 6px;
+        padding: 15px 17px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .box-title { font-size: 17px; font-weight: bold; color: #222; }
+      .muted { color: #aaa; font-size: 12px; margin: 4px 0 14px; }
+      input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 10px;
+        margin-bottom: 11px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 13px;
+        outline: none;
+      }
+      input.invalid { border-color: #ff4d4d; }
+      .btn {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 4px;
+        background: #5b8def;
+        color: #fff;
+        cursor: pointer;
+        user-select: none;
+      }
+      .btn:hover { background: #4a7bd8; }
+      .btn.grey { background: #eee; color: #555; }
+      .btn.red { background: #ff5c5c; }
+      .row {
+        display: grid;
+        grid-template-columns: 1.1fr 1.5fr 1fr 0.4fr 0.3fr;
+        align-items: center;
+        padding: 10px 4px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .row.head { color: #aaa; font-size: 11px; text-transform: uppercase; }
+      .amount { text-align: right; padding-right: 12px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; }
+      .paid { background: #4caf50; }
+      .due { background: #ffb300; }
+      .overdue { background: #f44336; }
+      .draft { background: #ccc; }
+      .x { color: #bbb; cursor: pointer; font-size: 18px; text-align: center; }
+      .x:hover { color: #f44336; }
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        align-items: center;
+        justify-content: center;
+      }
+      .overlay.open { display: flex; }
+      .modal { background: #fff; border-radius: 6px; padding: 20px; width: 280px; }
+      .modal .btn { margin-right: 6px; margin-top: 14px; }
+      .toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+        border-radius: 4px;
+        background: #333;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .toast.show { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div class="title">Billing</div>
+
+    <div class="box">
+      <div class="box-title">Invite a teammate</div>
+      <div class="muted">They'll get an email with a link to join.</div>
+      <input id="name" placeholder="Name" />
+      <input id="email" placeholder="Email" />
+      <div class="btn" onclick="sendInvite()">Send invite</div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Recent invoices</div>
+      <div class="muted">&nbsp;</div>
+      <div id="list"></div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="modal">
+        <div class="box-title">Are you sure?</div>
+        <div class="muted" style="margin-bottom: 0">This can't be undone.</div>
+        <div class="btn red" onclick="confirmDelete()">OK</div>
+        <div class="btn grey" onclick="closeModal()">Cancel</div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') {
+        // Someone added dark mode later, for the page background only.
+        document.body.classList.add('dark');
+      }
+
+      var invoices = [
+        { id: 'INV-1042', client: 'Lotus Bakery', amount: 12500, status: 'paid' },
+        { id: 'INV-1043', client: 'Riverbend Clinic', amount: 48200, status: 'due' },
+        { id: 'INV-1044', client: 'Kite & Co.', amount: 7800, status: 'overdue' },
+        { id: 'INV-1045', client: 'Morning Press', amount: 23000, status: 'draft' },
+        { id: 'INV-1046', client: 'Blue Fern Studio', amount: 15650, status: 'paid' },
+      ];
+      var deleting = null;
+
+      function render() {
+        var html =
+          '<div class="row head"><div>Invoice</div><div>Client</div>' +
+          '<div class="amount">Amount</div><div>Status</div><div></div></div>';
+        invoices.forEach(function (inv) {
+          html +=
+            '<div class="row"><div>' + inv.id + '</div><div>' + inv.client + '</div>' +
+            '<div class="amount">₹' + inv.amount.toLocaleString('en-IN') + '</div>' +
+            '<div><div class="dot ' + inv.status + '"></div></div>' +
+            '<div class="x" onclick="askDelete(\'' + inv.id + '\')">×</div></div>';
+        });
+        document.getElementById('list').innerHTML = html;
+      }
+
+      function sendInvite() {
+        var name = document.getElementById('name');
+        var email = document.getElementById('email');
+        name.className = name.value ? '' : 'invalid';
+        email.className = email.value.indexOf('@') > 0 ? '' : 'invalid';
+        if (name.className || email.className) return;
+        showToast('Invite sent!');
+        name.value = '';
+        email.value = '';
+      }
+
+      function askDelete(id) {
+        deleting = id;
+        document.getElementById('overlay').className = 'overlay open';
+      }
+
+      function closeModal() {
+        document.getElementById('overlay').className = 'overlay';
+      }
+
+      function confirmDelete() {
+        invoices = invoices.filter(function (inv) { return inv.id !== deleting; });
+        closeModal();
+        render();
+        showToast('Deleted');
+      }
+
+      function showToast(text) {
+        var toast = document.getElementById('toast');
+        toast.textContent = text;
+        toast.className = 'toast show';
+        setTimeout(function () { toast.className = 'toast'; }, 2000);
+      }
+
+      render();
+    </script>
+  </body>
+</html>

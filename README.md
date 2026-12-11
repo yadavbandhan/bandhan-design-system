@@ -4,12 +4,15 @@
 [![Version](https://img.shields.io/github/package-json/v/yadavbandhan/bandhan-design-system?label=version)](CHANGELOG.md)
 [![Latest release](https://img.shields.io/github/v/release/yadavbandhan/bandhan-design-system?label=release)](https://github.com/yadavbandhan/bandhan-design-system/releases)
 [![License: MIT](https://img.shields.io/github/license/yadavbandhan/bandhan-design-system)](LICENSE)
+[![Checks](https://github.com/yadavbandhan/bandhan-design-system/actions/workflows/storybook.yml/badge.svg)](https://github.com/yadavbandhan/bandhan-design-system/actions/workflows/storybook.yml)
+
+**[Storybook: live docs and examples](https://yadavbandhan.github.io/bandhan-design-system/)**
 
 A small, accessible design system built from scratch with React, TypeScript and CSS custom properties.
 
 It is a portfolio project that shows the full lifecycle of a design system: design tokens, accessible components, tests, documentation in Storybook, versioning with a changelog, and guidance for using it correctly (including for AI assistants).
 
-> **Status:** in progress. Tokens are released (v0.1.0); components are next.
+> **Status:** in progress. Tokens, seven components and the Storybook docs are done; the data table pattern and usage guidance are next.
 
 ## What's inside
 
@@ -42,7 +45,16 @@ Load the styles once, at the root of your app:
 import '@yadavbandhan/design-system/styles.css';
 ```
 
-Then use the tokens in your own CSS:
+Use the components (React 19):
+
+```tsx
+import { Button, Input } from '@yadavbandhan/design-system';
+
+<Input label="Email" type="email" required />
+<Button onClick={save}>Save changes</Button>
+```
+
+And use the tokens in your own CSS:
 
 ```css
 .card {

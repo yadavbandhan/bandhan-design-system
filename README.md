@@ -21,8 +21,8 @@ It is a portfolio project that shows the full lifecycle of a design system: desi
 | **Tokens** | Color (neutral, accent, semantic), type, spacing, radius and shadows as CSS custom properties, with a dark theme |
 | **Components** | Button, Input, Badge, Card, Table, Dialog, Toast. Typed props, keyboard support, visible focus and correct ARIA |
 | **Patterns** | A dense data table with sorting, filtering, and loading, empty and error states |
-| **Docs** | Storybook with foundations pages and a when-to-use / when-not-to-use page per component |
-| **Guidance** | Usage rules for people, and a skill file that teaches AI assistants to use the system |
+| **Docs** | Storybook with foundations pages, a when-to-use / when-not-to-use page per component, and guidelines for choosing components, tokens, writing and accessibility |
+| **Guardrails** | An ESLint rule against hard-coded colors, and a skill file that teaches AI assistants to use the system |
 
 ## Tech stack
 
@@ -68,6 +68,42 @@ And use the tokens in your own CSS:
 
 For dark mode, add `data-theme="dark"` to `<html>`, or to any element to make just that part dark. Every token is explained in [TOKENS.md](TOKENS.md).
 
+### Catch hard-coded colors
+
+The package includes an ESLint rule that flags colors written by hand (`#3656e2`, `rgb(…)`, `hsl(…)`…) in React styles and `css`/`styled` templates, so apps stay on the tokens and dark mode keeps working:
+
+```js
+// eslint.config.js
+import designSystem from '@yadavbandhan/design-system/eslint-plugin';
+
+export default [
+  // …your other config
+  designSystem.configs.recommended,
+];
+```
+
+## Using with AI assistants
+
+The package ships a skill, `skill/SKILL.md`, written for AI coding assistants. It covers setup, which component to use when, every component's props, the token rules, writing and accessibility rules, and the mistakes to avoid. It always matches the installed version: a test fails if a component is added without documenting it there.
+
+Point your assistant at it once per project.
+
+**Claude Code**: copy it into the project's skills folder:
+
+```bash
+mkdir -p .claude/skills/bandhan-design-system
+cp node_modules/@yadavbandhan/design-system/skill/SKILL.md .claude/skills/bandhan-design-system/
+```
+
+**Any assistant that reads `AGENTS.md` or `CLAUDE.md`**: add this line:
+
+```md
+This app uses @yadavbandhan/design-system for all UI. Before writing UI code, read and follow
+node_modules/@yadavbandhan/design-system/skill/SKILL.md.
+```
+
+The skill guides; the guardrails enforce. Required props (Input `label`, Table `caption`, Dialog `title`) fail the type check when missing, and the ESLint rule above catches hard-coded colors, whoever wrote the code. More in [Using with AI assistants](https://yadavbandhan.github.io/bandhan-design-system/?path=/docs/guidelines-using-with-ai-assistants--docs).
+
 ## Working on this repo
 
 You need [Node.js](https://nodejs.org/) 22 or newer.
@@ -100,10 +136,11 @@ npm install
 src/
   tokens/          Design tokens as CSS custom properties
   components/      Components, each with its tests, stories and docs
-  docs/            Storybook pages: introduction and foundations
+  patterns/        Complete screens built from the components (data table)
+  docs/            Storybook pages: introduction, foundations and guidelines
   test/            Test setup
+eslint-plugin/     ESLint rule against hard-coded colors, shipped in the package
 skill/             Skill file that teaches AI assistants to use the system
-artifact-source/   Self-contained HTML version of the system
 ```
 
 ## Versioning

@@ -46,4 +46,9 @@ For dark mode, add `data-theme="dark"` to `<html>`. Use the **Theme** switch in 
 - **Unit tests** cover every component's mouse, keyboard and screen reader behavior.
 - **Contrast tests** check every text and UI color pair in both themes.
 - **Accessibility tests** run axe, the engine behind the Accessibility panel below each story, on every story.
+- **Package tests** install the packed package in a new project, exactly as users get it, and check that the components, styles, ESLint rule, skill and types all work there.
 - Lint (with accessibility rules), type checks, the package build and this Storybook build run on every push and pull request, and this site is only published when they all pass.
+
+## Browser support
+
+The latest two versions of Chrome, Edge, Firefox and Safari. The oldest that work fully are Chrome and Edge 111, Firefox 121 and Safari 16.2. React 19 is required.

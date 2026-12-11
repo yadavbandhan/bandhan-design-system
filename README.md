@@ -104,6 +104,12 @@ node_modules/@yadavbandhan/design-system/skill/SKILL.md.
 
 The skill guides; the guardrails enforce. Required props (Input `label`, Table `caption`, Dialog `title`) fail the type check when missing, and the ESLint rule above catches hard-coded colors, whoever wrote the code. More in [Using with AI assistants](https://yadavbandhan.github.io/bandhan-design-system/?path=/docs/guidelines-using-with-ai-assistants--docs).
 
+## Browser support
+
+The latest two versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. The oldest versions that work fully are **Chrome and Edge 111, Firefox 121 and Safari 16.2**, which added the CSS features the system uses: `oklch()` colors, `color-mix()` and `:has()`. In Firefox 113 to 120 everything works except that the page behind an open Dialog can still scroll.
+
+React 19 is required.
+
 ## Working on this repo
 
 You need [Node.js](https://nodejs.org/) 22 or newer.
@@ -124,6 +130,7 @@ npm install
 | `npm run dev:demo` | Starts the with-and-without comparison page locally |
 | `npm run build:demo` | Builds the comparison page into `storybook-static/demo/` (run after `build-storybook`) |
 | `npm test` | Runs all tests once |
+| `npm run test:package` | Packs the package, installs it in a new project and checks every entry point works there (run `npm run build` first) |
 | `npm run test:watch` | Runs tests and re-runs them when files change |
 | `npm run lint` | Checks code with ESLint |
 | `npm run typecheck` | Checks types with TypeScript |
@@ -151,9 +158,18 @@ skill/             Skill file that teaches AI assistants to use the system
 
 This project follows [Semantic Versioning](https://semver.org/):
 
-- **Patch** (`0.1.1`): bug fixes that don't change how anything is used
-- **Minor** (`0.2.0`): new tokens or components that don't break existing use
-- **Major** (`1.0.0`): changes that break existing use, such as renaming a token
+- **Patch** (`1.0.1`): bug fixes that don't change how anything is used
+- **Minor** (`1.1.0`): new tokens, components or props that don't break existing use
+- **Major** (`2.0.0`): changes that break existing use, such as renaming a token or removing a prop
+
+**What counts as the public API**, and so only changes in a major version:
+
+- Everything exported from `@yadavbandhan/design-system`: components, their props, `useToast` and the exported types
+- The semantic token names (`--color-*`, `--space-*`, `--font-*`, `--line-height-*`, `--radius-*`, `--shadow-*`, `--size-control-*`, `--duration-*`, `--ease-*`, `--border-width`, `--focus-ring-*`)
+- The `data-theme` attribute values, `light` and `dark`
+- The entry points `styles.css` and `eslint-plugin`, the rule name `no-hardcoded-colors`, and the `skill/SKILL.md` path
+
+**Not** part of the public API: the `bds-*` CSS class names and the HTML inside components, and the primitive color scales (`--neutral-*`, `--accent-*`). These can change in any release, so don't target them in your own CSS. Token *values* can also be adjusted in a minor release, for example to improve contrast.
 
 Every change is recorded with Changesets, collected into [CHANGELOG.md](CHANGELOG.md), tagged in git and published as a [GitHub Release](https://github.com/yadavbandhan/bandhan-design-system/releases). Publishing the GitHub Release also publishes the package to [npm](https://www.npmjs.com/package/@yadavbandhan/design-system) through a GitHub Action. See [.changeset/README.md](.changeset/README.md) for the release steps.
 

@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RadiusScale, ShadowScale, SpacingScale, SupportingTokens } from './FoundationBlocks';
+
+<Meta title="Foundations/Spacing and shape" />
+
+# Spacing and shape
+
+## Spacing
+
+A 4px grid. The number in the name is how many 4px steps: `--space-4` is 16px, `--space-6` is 24px. `--space-0-5` (2px) is the one exception, for very tight gaps such as inside a badge.
+
+<SpacingScale />
+
+## Radius
+
+Bigger surfaces get rounder corners, so a dialog doesn't look like a big button.
+
+<RadiusScale />
+
+## Shadows
+
+Four levels show how high something sits above the page. Each shadow has two layers: a tight one for a crisp edge and a soft one for depth. Dark mode uses much stronger shadows, because dark surfaces hide them.
+
+<ShadowScale />
+
+## Supporting tokens
+
+Smaller values the components share, so a Button and an Input placed side by side are always the same height.
+
+<SupportingTokens />

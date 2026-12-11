@@ -1,0 +1,101 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorScale, ContrastTable, SemanticColors } from './FoundationBlocks';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Colors come in two layers:
+
+1. **Primitives** are the raw scales below, named by hue and lightness (`--accent-600`). Components never use them directly.
+2. **Semantic tokens** are named by purpose (`--color-text-muted`). Each theme points them at different primitives, so switching to dark mode changes every component at once.
+
+Turn on dark mode with `data-theme="dark"` on `<html>`, or on any element to make just that part dark. Every value on this page is read from the token files, so it can't drift from the code.
+
+## Brand color: accent
+
+A blue-violet (hue 268). **Step 600 (`#3656e2`) is the brand color**: the lightest step where white text still reaches 4.5:1. Dark mode uses step 400 with dark text instead, so the accent stays readable on dark surfaces.
+
+<ColorScale scale="accent" brandStep={600} />
+
+## Neutral
+
+A cool gray (hue 260) with a little of the accent's blue in it, so grays and the accent look like one family. Steps are spaced for contrast, not evenly: 400 is the lightest gray with 3:1 on white (borders), 500 the lightest with 4.5:1 (text).
+
+<ColorScale scale="neutral" />
+
+## Text
+
+<SemanticColors
+  tokens={[
+    { token: 'color-text', use: 'Body text and headings' },
+    { token: 'color-text-muted', use: 'Secondary text: hints, descriptions, table headers' },
+    { token: 'color-text-placeholder', use: 'Placeholder text in inputs' },
+    { token: 'color-text-disabled', use: 'Disabled controls. Exempt from contrast rules, so never use it for real content' },
+    { token: 'color-text-inverse', use: 'Text on a background of --color-text, such as a solid neutral Badge' },
+    { token: 'color-text-accent', use: 'Links and accent text' },
+    { token: 'color-text-on-accent', use: 'Text on --color-accent, such as a primary Button' },
+  ]}
+/>
+
+## Surfaces
+
+In dark mode, higher surfaces are lighter, because shadows are hard to see on dark backgrounds.
+
+<SemanticColors
+  tokens={[
+    { token: 'color-surface', use: 'The page and most components' },
+    { token: 'color-surface-raised', use: 'Cards' },
+    { token: 'color-surface-sunken', use: 'Wells, table headers, dialog footers' },
+    { token: 'color-surface-overlay', use: 'Dialogs and toasts' },
+    { token: 'color-surface-hover', use: 'Hovered rows and quiet buttons' },
+    { token: 'color-surface-active', use: 'Pressed quiet buttons' },
+    { token: 'color-surface-disabled', use: 'Disabled controls' },
+    { token: 'color-backdrop', use: 'The dimmed page behind a dialog' },
+  ]}
+/>
+
+## Borders and focus
+
+<SemanticColors
+  tokens={[
+    { token: 'color-border-subtle', use: 'Dividers and card edges, where the border is decoration' },
+    { token: 'color-border', use: 'Secondary Button borders' },
+    { token: 'color-border-strong', use: 'Input borders: meets 3:1, so the field is visible' },
+    { token: 'color-focus-ring', use: 'The keyboard focus outline on every control' },
+  ]}
+/>
+
+## Accent
+
+<SemanticColors
+  tokens={[
+    { token: 'color-accent', use: 'Primary buttons and selected states' },
+    { token: 'color-accent-hover', use: 'Hovered primary buttons' },
+    { token: 'color-accent-active', use: 'Pressed primary buttons' },
+    { token: 'color-accent-subtle', use: 'Accent tints, such as the accent Badge' },
+    { token: 'color-accent-subtle-hover', use: 'Hovered accent tints' },
+  ]}
+/>
+
+## Status
+
+Success, warning and error each have five tokens rather than full scales: that is all the components need. Never show status with color alone: say it in words too, and add an icon where you can.
+
+Warning's solid color is a light amber, so it takes dark text, and warning icons use `--color-warning-text` instead of the solid.
+
+<SemanticColors
+  tokens={['success', 'warning', 'error'].flatMap((status) => [
+    { token: `color-${status}-text`, use: `${status[0].toUpperCase()}${status.slice(1)} text and icons` },
+    { token: `color-${status}-subtle`, use: 'Tinted background for messages and subtle badges' },
+    { token: `color-${status}-border`, use: 'Border around a tinted message' },
+    { token: `color-${status}-solid`, use: 'Strong background for solid badges and buttons' },
+    { token: `color-${status}-on-solid`, use: 'Text on the solid color' },
+  ])}
+/>
+
+## Contrast checks
+
+Every pair the components use, with its WCAG 2.2 contrast ratio in both themes. Text needs **4.5:1** (1.4.3); borders, icons and focus rings need **3:1** (1.4.11). The test suite fails if any pair drops below its minimum.
+
+<ContrastTable />

@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FontWeights, TypeScale } from './FoundationBlocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+## Font
+
+The system's own font: `system-ui`, which is Segoe UI on Windows, San Francisco on Apple devices and Roboto on Android. Nothing is downloaded, so text appears instantly and looks native everywhere. Code uses `ui-monospace` in the same way.
+
+```css
+font-family: var(--font-family-sans);
+font-family: var(--font-family-mono);
+```
+
+## Sizes and line heights
+
+Below body size the steps are 2px apart, for dense interfaces; above it they grow by about 1.25×, for clear hierarchy. Every size has its own line height, and every line height is a multiple of 4px, so text lines up with the 4px spacing grid.
+
+Body text is `md`: 16px on 24px. Inputs also use 16px, which stops iOS Safari from zooming in when a field gets focus.
+
+<TypeScale />
+
+## Weights
+
+Four weights are enough: regular for reading, medium for labels, semibold for headings and buttons, bold for rare emphasis.
+
+<FontWeights />

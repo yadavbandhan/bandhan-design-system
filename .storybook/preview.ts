@@ -36,7 +36,10 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      document.documentElement.dataset.theme = context.globals.theme as string;
+      // Docs pages have a light background, so stories embedded in them stay
+      // light. The toolbar switch applies on the canvas (single story) view.
+      const theme = context.viewMode === 'docs' ? 'light' : (context.globals.theme as string);
+      document.documentElement.dataset.theme = theme;
       return Story();
     },
   ],

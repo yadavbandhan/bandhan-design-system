@@ -21,6 +21,7 @@ const preview: Preview = {
           'Foundations',
           ['Colors', 'Typography', 'Spacing and shape'],
           'Components',
+          'Patterns',
         ],
       },
     },
